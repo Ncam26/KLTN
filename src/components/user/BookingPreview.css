@@ -1,0 +1,61 @@
+.booking-preview-button {
+  display: block;
+  margin: 1rem 0;
+  padding: 0.65rem 1rem;
+  border: 1px solid #378573;
+  border-radius: 0.65rem;
+  background: white;
+  color: #126451;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.booking-preview-button:hover:not(:disabled) {
+  background: #eaf6f1;
+}
+.booking-preview-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.booking-preview-button:focus-visible,
+.booking-preview-result summary:focus-visible {
+  outline: 2px solid #16715c;
+  outline-offset: 3px;
+}
+.booking-preview-result {
+  margin: 0 0 1rem;
+  padding: 0.85rem 1rem;
+  border-radius: 0.75rem;
+  background: #edf6f2;
+  color: #234b40;
+}
+.booking-preview-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+}
+.booking-preview-total strong {
+  color: #105a48;
+  font-size: 1.25rem;
+  font-variant-numeric: tabular-nums;
+}
+.booking-preview-result small {
+  display: block;
+  margin: 0.2rem 0 0.65rem;
+}
+.booking-preview-result details {
+  border-top: 1px solid #cedfd7;
+  padding-top: 0.55rem;
+}
+.booking-preview-result summary {
+  cursor: pointer;
+  width: fit-content;
+  font-weight: 600;
+}
+@media (max-width: 480px) {
+  .booking-preview-button {
+    width: 100%;
+  }
+}

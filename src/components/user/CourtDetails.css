@@ -1,0 +1,73 @@
+.court-facts {
+  margin-block: 14px;
+  border: 1px solid #d6e6df;
+  border-radius: 12px;
+  background: #f7fbf9;
+  color: #24493e;
+}
+.court-facts summary,
+.court-facts__body button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 44px;
+  color: #086a55;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+.court-facts summary {
+  padding-inline: 14px;
+  list-style: none;
+}
+.court-facts summary::-webkit-details-marker {
+  display: none;
+}
+.court-facts[open] summary svg {
+  transform: rotate(90deg);
+}
+.court-facts :is(summary, button):focus-visible {
+  outline: 2px solid #08755f;
+  outline-offset: 2px;
+}
+.court-facts__body {
+  margin-inline: 14px;
+  padding-block: 12px;
+  border-top: 1px solid #d6e6df;
+}
+.court-facts dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 112px), 1fr));
+  gap: 12px;
+  margin: 0;
+}
+.court-facts dt {
+  color: #566d63;
+  font-size: 0.75rem;
+}
+.court-facts dd {
+  margin: 3px 0 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.court-facts__address {
+  grid-column: 1 / -1;
+}
+.court-facts .court-facts__body p {
+  display: block;
+  margin-top: 12px;
+  line-height: 1.55;
+  color: #475e54;
+}
+.court-facts__body button {
+  margin-top: 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.court-facts__body button:hover {
+  text-decoration: underline;
+}
