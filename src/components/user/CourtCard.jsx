@@ -1,4 +1,5 @@
 import './CourtDetails.css';
+import { CourtImage } from '../CourtImage';
 import { ChevronRight, Heart, MapPin, Star, Wrench } from 'lucide-react';
 import { formatDate, isMaintenance } from '../../utils';
 
@@ -8,7 +9,7 @@ export function CourtCard({ court, selectCourt, favorite, toggleFavorite }) {
   return (
     <article className={`court-card${closed ? ' closed' : ''}`}>
       <div className="image-wrap">
-        <img src={court.image} alt={court.name} />
+        <CourtImage src={court.image} alt={court.name} code={court.code} />
         {closed && <span className="court-status-badge">Bảo trì</span>}
         <span className="distance">
           <MapPin size={13} /> {court.area.split(',')[0]}
