@@ -82,6 +82,11 @@ export function cancelMyBooking(id) {
 
 export { requestApi };
 
+export function getAvailableTimes(courtId, date) {
+  const query = new URLSearchParams({ court_id: courtId, date });
+  return requestApi(`/bookings/available-times?${query}`);
+}
+
 export function getMyBookings() {
   return requestApi('/my-bookings');
 }

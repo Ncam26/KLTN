@@ -1,4 +1,5 @@
 import './CourtDetails.css';
+import { CourtAvailability } from './CourtAvailability';
 import { CourtImage } from '../CourtImage';
 import { ChevronRight, Heart, MapPin, Star, Wrench } from 'lucide-react';
 import { formatDate, isMaintenance } from '../../utils';
@@ -74,11 +75,7 @@ export function CourtCard({ court, selectCourt, favorite, toggleFavorite }) {
               </div>
             </dl>
             {court.description && <p>{court.description}</p>}
-            {!closed && (
-              <button type="button" onClick={() => selectCourt(court)}>
-                Xem lịch giờ trống <ChevronRight size={15} aria-hidden="true" />
-              </button>
-            )}
+            <CourtAvailability court={court} />
           </div>
         </details>
         <div className="card-bottom">
