@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { getAvailableTimes } from '../../services/courtApi';
-import { isMaintenance, today } from '../../utils';
+import { formatDate, isMaintenance, today } from '../../utils';
 
 export function CourtAvailability({ court }) {
   const [date, setDate] = useState('');
@@ -32,7 +32,15 @@ export function CourtAvailability({ court }) {
           onChange={(event) => setDate(event.target.value)} />
       </label>
       <div aria-live="polite">
-        {!date ? null : closed ? 'Sân bảo trì trong ngày đã chọn.' :
+        {!date ? null : closed ? (
+          <p>
+            Sân bảo trì trong ngày đã chọn.
+            {court.maintenance?.reason && <span> Lý do: {court.maintenance.reason}</span>}
+            {court.maintenance?.endDate && (
+              <span> · Dự kiến hoàn thành: {formatDate(court.maintenance.endDate)}</span>
+            )}
+          </p>
+        ) :
           result?.key !== key ? 'Đang tải lịch sân…' :
           result.error || (result.slots?.length ? (
             <ul>
