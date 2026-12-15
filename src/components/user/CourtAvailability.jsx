@@ -1,14 +1,18 @@
 import { useEffect, useState } from 'react';
 import { getAvailableTimes } from '../../services/courtApi';
-import { today } from '../../utils';
+import { isMaintenance, today } from '../../utils';
 
 export function CourtAvailability({ court }) {
   const [date, setDate] = useState('');
   const [result, setResult] = useState(null);
   const key = court.id + ':' + date;
+  const closed = Boolean(date) && isMaintenance(court, date);
 
   useEffect(() => {
-    if (!date) return;
+    if (!date || closed) {
+      setResult(null);
+      return;
+    }
     let active = true;
     getAvailableTimes(court.id, date)
       .then(({ slots }) => {
@@ -18,7 +22,7 @@ export function CourtAvailability({ court }) {
         if (active) setResult({ key, error: 'Không tải được lịch sân.' });
       });
     return () => { active = false; };
-  }, [court.id, date, key]);
+  }, [court.id, date, key, closed]);
 
   return (
     <section aria-label={'Giờ trống của ' + court.name}>
@@ -28,7 +32,8 @@ export function CourtAvailability({ court }) {
           onChange={(event) => setDate(event.target.value)} />
       </label>
       <div aria-live="polite">
-        {!date ? null : result?.key !== key ? 'Đang tải lịch sân…' :
+        {!date ? null : closed ? 'Sân bảo trì trong ngày đã chọn.' :
+          result?.key !== key ? 'Đang tải lịch sân…' :
           result.error || (result.slots?.length ? (
             <ul>
               {result.slots.map((slot) => (
