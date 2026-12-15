@@ -87,6 +87,30 @@ export function getAvailableTimes(courtId, date) {
   return requestApi(`/bookings/available-times?${query}`);
 }
 
+export function createBooking(form) {
+  return requestApi('/bookings', {
+    method: 'POST',
+    body: JSON.stringify(form),
+  });
+}
+
+export function previewBooking(form) {
+  return requestApi('/bookings/preview', {
+    method: 'POST',
+    body: JSON.stringify(form),
+  });
+}
+
+export function getWeatherRecommendation(courtId, date, duration) {
+  const query = new URLSearchParams({
+    court_id: courtId,
+    date,
+    duration,
+  });
+
+  return requestApi(`/weather/recommendation?${query}`);
+}
+
 export function getMyBookings() {
   return requestApi('/my-bookings');
 }
