@@ -1,0 +1,43 @@
+.transfer-alerts {
+  margin: 1rem 0;
+  padding: 1rem;
+  border: 1px solid #ddc38e;
+  border-radius: 12px;
+  background: #fffbf2;
+  color: #443820;
+}
+.transfer-alerts h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+.transfer-alerts p {
+  margin: 0.35rem 0 0.8rem;
+}
+.transfer-alerts ul {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.transfer-alerts li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  padding: 0.65rem 0;
+  border-top: 1px solid #e8dbc1;
+}
+.transfer-alerts li span {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.875rem;
+}
+.transfer-alerts button {
+  padding: 0.6rem 0.85rem;
+  border: 1px solid #866a35;
+  border-radius: 8px;
+  color: #56401a;
+  background: white;
+  font: inherit;
+  cursor: pointer;
+}

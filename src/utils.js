@@ -12,6 +12,12 @@ export function isMaintenance(court, selectedDate = today()) {
   return selectedDate >= maintenance.startDate && selectedDate <= maintenance.endDate;
 }
 
+export function formatMoney(value) {
+  const number = Number(value);
+  if (!number) return '0đ';
+  return `${number.toLocaleString('vi-VN')}đ`;
+}
+
 export function formatDate(value) {
   if (!value) return '';
   return new Date(`${value}T00:00:00`).toLocaleDateString('vi-VN');
