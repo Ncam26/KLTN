@@ -1,0 +1,43 @@
+.customer-booking-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 16px 0;
+}
+.customer-booking-tools label {
+  display: grid;
+  gap: 5px;
+  flex: 1 1 220px;
+  font-weight: 600;
+}
+.customer-booking-tools input,
+.customer-booking-tools select {
+  padding: 9px 12px;
+  border: 1px solid #cdded6;
+  border-radius: 8px;
+  background: white;
+  min-width: 0;
+}
+.customer-booking-groups details {
+  margin: 8px 0;
+  background: white;
+  border: 1px solid #dbe7e1;
+  border-radius: 10px;
+}
+.customer-booking-groups summary {
+  padding: 14px;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.customer-booking-groups summary small,
+.customer-booking-groups summary span {
+  display: inline-block;
+  margin-left: 12px;
+}
+.customer-booking-groups summary span {
+  color: #096549;
+  font-weight: 600;
+}
+.customer-booking-groups details[open] summary {
+  background: #eef8f3;
+}
