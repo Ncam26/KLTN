@@ -1,0 +1,45 @@
+.reminder-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.reminder-card > span {
+  margin-left: auto;
+  padding: 5px 8px;
+  border-radius: 6px;
+  color: #08755f;
+  background: #e6f8f0;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.user-button {
+  padding: 9px 11px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  border-radius: 9px;
+  color: var(--green);
+  background: #e3f8ef;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.admin-app {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  background: #f6f9f7;
+}
+
+.admin-sidebar {
+  min-height: 100vh;
+  padding: 25px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  color: #d7f5ea;
+  background: linear-gradient(180deg, #063f34, #075d4b);
+}

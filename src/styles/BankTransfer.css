@@ -1,0 +1,125 @@
+.booking-admin-notice.important {
+  color: #8d5b0a;
+  border-color: #f0d39a;
+  background: #fff8e8;
+}
+
+.bank-transfer-modal {
+  position: relative;
+  width: min(520px, calc(100% - 28px));
+  max-height: calc(100vh - 32px);
+  padding: 28px;
+  overflow-y: auto;
+  border-radius: 20px;
+  background: white;
+  box-shadow: 0 22px 55px rgba(18, 67, 53, 0.2);
+}
+
+.bank-transfer-modal h2 {
+  margin: 5px 0 7px;
+}
+
+.bank-transfer-hint {
+  margin: 0 35px 18px 0;
+  color: #6f7d76;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.bank-qr-image {
+  width: min(270px, 100%);
+  margin: 0 auto 18px;
+  display: block;
+  border: 1px solid #dce9e3;
+  border-radius: 14px;
+  background: white;
+}
+
+.bank-transfer-details {
+  display: grid;
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid #dfe9e4;
+  border-radius: 12px;
+  background: #dfe9e4;
+}
+
+.bank-transfer-details > div {
+  min-height: 48px;
+  padding: 9px 12px;
+  display: grid;
+  grid-template-columns: 130px 1fr auto;
+  align-items: center;
+  gap: 8px;
+  background: #fbfdfc;
+}
+
+.bank-transfer-details span {
+  color: #718078;
+  font-size: 11px;
+}
+
+.bank-transfer-details b {
+  color: #1c3029;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.bank-transfer-details button {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  color: #08755f;
+  border: 0;
+  border-radius: 8px;
+  background: #e4f6ef;
+  cursor: pointer;
+}
+
+.bank-transfer-warning {
+  margin-top: 14px;
+  padding: 11px 13px;
+  color: #936114;
+  border: 1px solid #f0d8a5;
+  border-radius: 10px;
+  background: #fff8e8;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.bank-transfer-done {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 16px;
+  color: white;
+  border: 0;
+  border-radius: 10px;
+  background: #0a967a;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.bank-transfer-done:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+@media (max-width: 650px) {
+  .payment-method-options {
+    grid-template-columns: 1fr;
+  }
+
+  .bank-transfer-modal {
+    padding: 22px 18px;
+  }
+
+  .bank-transfer-details > div {
+    grid-template-columns: 1fr auto;
+  }
+
+  .bank-transfer-details span {
+    grid-column: 1 / -1;
+  }
+}

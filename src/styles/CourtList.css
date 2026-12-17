@@ -1,0 +1,69 @@
+.shuttle {
+  position: absolute;
+  z-index: 2;
+  right: 34px;
+  bottom: 10px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--lime);
+  color: #0a674f;
+  font-size: 30px;
+  transform: rotate(-20deg);
+  box-shadow: 0 9px 20px #557d3044;
+}
+
+.court-section,
+.page {
+  width: 100%;
+  max-width: none;
+  min-height: calc(100vh - 76px);
+  margin: 0;
+  padding: clamp(58px, 6vw, 88px) var(--page-gutter);
+}
+
+.court-section {
+  min-height: auto;
+}
+
+.section-heading,
+.page-title {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+
+.section-heading h2,
+.page h1 {
+  margin: 0;
+  font-size: 31px;
+  letter-spacing: -0.055em;
+}
+
+.section-heading > p,
+.page-title > span {
+  color: #78877f;
+  font-size: 12px;
+}
+
+.court-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 2vw, 30px);
+}
+
+.court-card {
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: var(--card-shadow);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+  animation: rise-in 0.45s ease both;
+}

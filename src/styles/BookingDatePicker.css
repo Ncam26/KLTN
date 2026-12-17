@@ -1,0 +1,66 @@
+/* =========================
+   CHỌN NGÀY VÀ THỜI LƯỢNG
+========================= */
+
+.booking-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-top: 21px;
+}
+
+.booking-date-picker,
+.duration-picker {
+  display: grid;
+  gap: 8px;
+}
+
+.booking-date-picker > span,
+.duration-picker > span {
+  color: #2b3e35;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.booking-date-picker input {
+  width: 100%;
+  height: 43px;
+  padding: 0 12px;
+  border: 1px solid #dbe7e1;
+  border-radius: 9px;
+  outline-color: var(--green);
+  background: #ffffff;
+  font: inherit;
+}
+
+.duration-picker > div {
+  display: flex;
+  gap: 7px;
+}
+
+.duration-picker button {
+  flex: 1;
+  height: 43px;
+  border: 1px solid #dbe7e1;
+  border-radius: 9px;
+  color: #526158;
+  background: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.duration-picker button.chosen {
+  border-color: var(--green);
+  color: #ffffff;
+  background: linear-gradient(135deg, #0ca883, #08755f);
+}
+
+.court-open-time {
+  margin-top: 6px !important;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--green) !important;
+  font-size: 12px !important;
+  font-weight: 700;
+}

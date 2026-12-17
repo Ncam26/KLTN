@@ -1,0 +1,76 @@
+.booking-history {
+  display: grid;
+  gap: 12px;
+}
+
+.booking-history article {
+  padding: 19px 22px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(23, 73, 57, 0.055);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.booking-history article:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgba(23, 73, 57, 0.1);
+}
+
+.calendar-icon {
+  width: 45px;
+  height: 45px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  color: var(--green);
+  background: #e5f8f0;
+}
+
+.booking-history p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.booking-history span,
+.success {
+  padding: 5px 8px;
+  margin-left: auto;
+  border-radius: 6px;
+  color: #08755f;
+  background: #e6f8f0;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.booking-history strong {
+  color: var(--green);
+  font-size: 13px;
+}
+
+.reminder-card {
+  margin-top: 18px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  border: 1px solid #d9e8e1;
+  border-radius: 17px;
+  background: linear-gradient(115deg, #fff, #fffaf0);
+  box-shadow: 0 10px 26px rgba(92, 72, 27, 0.06);
+}
+
+.reminder-card > svg {
+  color: #e39a13;
+}
+
+.reminder-card h3 {
+  margin: 0 0 5px;
+  font-size: 15px;
+}

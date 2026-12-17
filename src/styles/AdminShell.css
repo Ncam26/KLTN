@@ -1,0 +1,144 @@
+.admin-sidebar .brand {
+  margin: 0 7px 28px;
+  color: #fff;
+  font-size: 15px;
+}
+
+.admin-sidebar > p {
+  margin: 0 10px 8px;
+  color: #91cbb9;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.admin-sidebar > button:not(.brand) {
+  padding: 12px 11px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 0;
+  border-radius: 8px;
+  color: #c8e9dd;
+  background: transparent;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.admin-sidebar > button:not(.brand):hover,
+.admin-sidebar > button.active {
+  color: #fff;
+  background: #ffffff1d;
+}
+
+.admin-sidebar .logout {
+  margin-top: auto;
+  color: #bff6e3 !important;
+}
+
+.admin-main {
+  min-width: 0;
+  padding: 0 35px 45px;
+}
+
+.admin-top {
+  height: 80px;
+  margin: 0 -35px 36px;
+  padding: 0 35px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #e0e9e4;
+  background: #fff;
+}
+
+.admin-top p {
+  margin: 0 0 2px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.admin-top h1 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.admin-top > div:last-child {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.admin-top button {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  color: var(--green);
+  background: #eaf8f2;
+}
+
+.admin-top button span {
+  position: absolute;
+  right: -3px;
+  top: -3px;
+  width: 16px;
+  height: 16px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  background: #ef5e6d;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.admin-avatar {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  background: linear-gradient(135deg, #0ba883, #08755f);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.admin-heading {
+  margin-bottom: 24px;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+}
+
+.admin-heading h2 {
+  margin: 0;
+  font-size: 27px;
+  letter-spacing: -0.05em;
+}
+
+.admin-heading > button {
+  margin: 0;
+  color: #fff;
+  background: var(--green);
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.stat {
+  padding: 17px;
+  display: flex;
+  justify-content: space-between;
+  border: 1px solid #e0e9e4;
+  border-radius: 13px;
+  background: #fff;
+}

@@ -1,0 +1,145 @@
+/* =========================
+   FORM THÊM SÂN
+========================= */
+
+.court-form-modal {
+  width: min(680px, 100%);
+  max-height: calc(100vh - 40px);
+  position: relative;
+  padding: 28px;
+  overflow-y: auto;
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 25px 60px #00190f55;
+}
+
+.court-form-modal .close {
+  color: var(--green);
+  background: #e6f9f1;
+}
+
+.court-form-modal h2 {
+  margin: 7px 0;
+  font-size: 24px;
+}
+
+.court-form-intro {
+  margin: 0 0 20px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.court-form-modal form {
+  display: grid;
+  gap: 15px;
+}
+
+.court-form-modal input,
+.court-form-modal select,
+.court-form-modal textarea {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #dbe6e0;
+  border-radius: 8px;
+  outline-color: var(--green);
+  font: inherit;
+}
+
+.court-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+}
+
+.court-image-input {
+  min-height: 43px;
+  padding: 0 11px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px dashed #9fcbbb;
+  border-radius: 8px;
+  color: var(--green);
+  background: #f5fdf9;
+}
+
+.court-image-input input {
+  padding: 0;
+  border: 0;
+  font-size: 11px;
+}
+
+.court-image-preview {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.amenity-group {
+  display: grid;
+  gap: 10px;
+}
+
+.amenity-group > b {
+  font-size: 12px;
+}
+
+.amenity-group > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.amenity-group label {
+  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid #dce8e2;
+  border-radius: 8px;
+  color: #53645b;
+  background: #f8fbf9;
+  font-size: 11px;
+}
+
+.amenity-group input {
+  width: auto;
+  margin: 0;
+}
+
+.court-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 9px;
+  padding-top: 7px;
+}
+
+.court-form-actions button {
+  padding: 11px 17px;
+  border: 0;
+  border-radius: 8px;
+  color: #ffffff;
+  background: var(--green);
+  font-weight: 800;
+}
+
+.court-form-actions button.ghost {
+  color: #617068;
+  background: #edf3f0;
+}
+
+.court-form-actions button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.court-form-error {
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  border: 1px solid #f0bcbc;
+  border-radius: 8px;
+  color: #b33333;
+  background: #fff1f1;
+  font-size: 12px;
+}

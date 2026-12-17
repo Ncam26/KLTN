@@ -1,0 +1,136 @@
+.admin-table article {
+  min-height: 76px;
+  padding: 10px 15px;
+  display: grid;
+  grid-template-columns: 70px 1fr 130px 110px 80px;
+  align-items: center;
+  gap: 14px;
+  border-bottom: 1px solid #edf2ef;
+}
+
+.admin-table article:last-child {
+  border-bottom: 0;
+}
+
+.court-admin-table article {
+  grid-template-columns: 70px 1fr 130px 110px auto;
+}
+
+.repair-meta {
+  color: #bd7815 !important;
+}
+
+.court-actions,
+.equipment-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: flex-end;
+}
+
+.court-actions button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 7px 8px;
+  border: 1px solid #cce5da;
+  border-radius: 7px;
+  color: var(--green);
+  background: #f5fdf9;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.court-actions .reopen {
+  color: #08755f;
+  background: #e8f8f1;
+}
+
+.repair-modal {
+  width: min(480px, 100%);
+  position: relative;
+  padding: 28px 26px 24px;
+  border-radius: 18px;
+  background: #fff;
+}
+
+.repair-modal .close {
+  color: var(--green);
+  background: #e6f9f1;
+}
+
+.repair-modal h2 {
+  margin: 8px 0 6px;
+  font-size: 22px;
+  letter-spacing: -0.04em;
+}
+
+.repair-intro {
+  margin: 0 0 16px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.repair-modal form {
+  display: grid;
+  gap: 12px;
+}
+
+.repair-modal label,
+.court-form-modal form > label,
+.court-form-row > label,
+.equipment-modal form > label,
+.equipment-form-row > label {
+  display: grid;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.repair-modal input,
+.repair-modal select,
+.repair-modal textarea,
+.equipment-modal input,
+.equipment-modal select,
+.equipment-modal textarea {
+  width: 100%;
+  padding: 10px 11px;
+  border: 1px solid #dbe6e0;
+  border-radius: 8px;
+  outline-color: var(--green);
+  font: inherit;
+}
+
+.repair-dates,
+.equipment-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.repair-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.repair-actions .ghost {
+  border: 1px solid #d7e4de;
+  border-radius: 9px;
+  padding: 10px 14px;
+  background: #fff;
+  color: #516159;
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.repair-actions button[type='submit'] {
+  border: 0;
+  border-radius: 9px;
+  padding: 10px 14px;
+  background: linear-gradient(135deg, #0ca883, #08755f);
+  color: #fff;
+  font-weight: 800;
+  font-size: 13px;
+}

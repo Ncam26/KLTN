@@ -1,0 +1,161 @@
+/* =========================
+   TRỢ LÝ THỜI TIẾT ĐẶT SÂN
+========================= */
+
+.weather-advisor {
+  margin-top: 18px;
+  padding: 16px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px;
+  border: 1px solid #cfe8de;
+  border-radius: 15px;
+  background:
+    radial-gradient(circle at 100% 0, rgba(95, 210, 180, 0.18), transparent 38%),
+    linear-gradient(135deg, #f2fcf8, #fbfffd);
+}
+
+.weather-advisor.adverse_weather {
+  border-color: #f0d49c;
+  background:
+    radial-gradient(circle at 100% 0, rgba(246, 187, 83, 0.17), transparent 38%),
+    linear-gradient(135deg, #fffaf0, #fffdf8);
+}
+
+.weather-advisor-avatar {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  color: #ffffff;
+  background: linear-gradient(135deg, #10aa87, #076a57);
+  box-shadow: 0 7px 16px rgba(8, 117, 95, 0.22);
+}
+
+.weather-advisor-content {
+  min-width: 0;
+}
+
+.weather-advisor-heading {
+  margin-bottom: 8px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  color: #08755f;
+}
+
+.weather-advisor-heading > div {
+  display: grid;
+  gap: 2px;
+}
+
+.weather-advisor-heading strong {
+  color: #18352b;
+  font-size: 14px;
+}
+
+.weather-advisor-heading span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #668078;
+  font-size: 10px;
+}
+
+.weather-advisor-content > b {
+  color: #243b33;
+  font-size: 13px;
+}
+
+.weather-advisor-content > p {
+  margin: 4px 0 0;
+  color: #556c63;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.weather-thinking {
+  min-height: 30px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #60756d;
+  font-size: 11px;
+}
+
+.weather-thinking i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--green);
+  animation: weather-pulse 1.1s ease-in-out infinite;
+}
+
+.weather-thinking i:nth-child(2) {
+  animation-delay: 0.14s;
+}
+
+.weather-thinking i:nth-child(3) {
+  margin-right: 3px;
+  animation-delay: 0.28s;
+}
+
+@keyframes weather-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+.weather-suggestions {
+  margin-top: 11px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.weather-suggestions button {
+  min-width: 0;
+  padding: 9px 10px;
+  display: grid;
+  gap: 3px;
+  text-align: left;
+  border: 1px solid #cce3d9;
+  border-radius: 10px;
+  color: #1d4d3e;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.weather-suggestions button:hover {
+  border-color: #0a987b;
+  background: #ffffff;
+  transform: translateY(-2px);
+}
+
+.weather-suggestions span {
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.weather-suggestions small {
+  overflow: hidden;
+  color: #6e7e77;
+  font-size: 9px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.weather-source {
+  margin-top: 8px;
+  display: block;
+  color: #87978f;
+  font-size: 9px;
+}

@@ -1,0 +1,55 @@
+/* AI, lịch đặt và khu vực Admin */
+.ai-box {
+  width: auto;
+  max-width: none;
+  margin: -32px var(--page-gutter) 0;
+  padding: 24px clamp(24px, 3vw, 38px);
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  border: 1px solid #cbeade;
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 88% 20%, rgba(184, 255, 78, 0.18), transparent 20%),
+    linear-gradient(110deg, #effcf6, #e7f7ff);
+  box-shadow: var(--card-shadow);
+  position: relative;
+  z-index: 2;
+}
+
+.ai-icon {
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 14px;
+  color: #fff;
+  background: linear-gradient(135deg, #08755f, #0ca883);
+}
+
+.ai-box h2 {
+  margin: 0 0 5px;
+  font-size: 18px;
+}
+
+.ai-box p:last-child {
+  margin: 0;
+  color: #607169;
+  font-size: 13px;
+}
+
+.ai-box button,
+.admin-heading > button {
+  margin-left: auto;
+  padding: 10px 13px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border: 0;
+  border-radius: 8px;
+  color: #08755f;
+  background: #fff;
+  font-size: 12px;
+  font-weight: 800;
+}
