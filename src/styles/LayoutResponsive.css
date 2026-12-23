@@ -1,0 +1,114 @@
+@media (max-width: 1100px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(330px, 0.85fr);
+    gap: 38px;
+  }
+
+  .court-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .booking-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .court-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .topbar {
+    gap: 12px;
+  }
+  .brand {
+    font-size: 14px;
+  }
+  nav,
+  .avatar {
+    display: none;
+  }
+  .menu-button {
+    display: block;
+    margin-left: auto;
+  }
+  .mobile-menu {
+    display: grid;
+    position: absolute;
+    right: 16px;
+    top: 62px;
+    min-width: 160px;
+    padding: 8px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    box-shadow: 0 12px 24px #17312720;
+  }
+  .mobile-menu button {
+    padding: 10px;
+    text-align: left;
+    border: 0;
+    background: none;
+    color: var(--ink);
+    font-weight: 700;
+  }
+  .hero {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    padding-top: 55px;
+    gap: 10px;
+  }
+
+  .hero h1 {
+    font-size: clamp(40px, 13vw, 58px);
+  }
+  .hero-visual {
+    height: 220px;
+    margin: 0 25px;
+  }
+  .mini-court {
+    inset: 26px 10px 0 18px;
+  }
+  .court-section,
+  .page {
+    padding-top: 48px;
+  }
+  .court-grid,
+  .steps {
+    grid-template-columns: 1fr;
+  }
+  .how-it-works {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .booking-layout {
+    grid-template-columns: 1fr;
+  }
+  .court-list {
+    grid-template-columns: 1fr;
+  }
+  .summary button {
+    width: 100%;
+    justify-content: center;
+  }
+  .auth-modal {
+    grid-template-columns: 1fr;
+  }
+  .auth-art {
+    display: none;
+  }
+  .close {
+    color: var(--green);
+    background: #e6f9f1;
+  }
+  .auth-form {
+    padding: 35px 25px;
+  }
+  .profile {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .profile button {
+    margin-left: 82px;
+  }
+}

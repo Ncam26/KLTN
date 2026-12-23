@@ -13,6 +13,49 @@ class BookingChatTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_clock_constraints_are_not_expanded_to_other_hours(): void
+    {
+        Court::create([
+            'code' => 'S01',
+            'name' => 'Sân thử',
+            'area' => 'Gò Vấp',
+            'price' => 70000,
+            'opening_time' => '06:00',
+            'closing_time' => '22:00',
+            'status' => 'Hoạt động',
+        ]);
+        foreach ([
+            'từ 8 giờ đến 9 giờ' => ['08:00'],
+            '08:00–09:00' => ['08:00'],
+            '8 giờ hoặc 9 giờ' => ['08:00', '09:00'],
+            '8 giờ tối' => ['20:00'],
+            '23 giờ' => [],
+            'sau 10 giờ sáng' => ['10:00', '11:00'],
+        ] as $hours => $expected) {
+            $response = $this->postJson('/api/chat', [
+                'message' => "Ngày mai còn sân trống $hours không?",
+            ])->assertOk();
+            $this->assertSame($expected, array_column($response->json('suggestions'), 'start_time'), $hours);
+        }
+        $this->postJson('/api/chat', [
+            'message' => 'vậy còn 8 giờ 9 giờ thì sao còn sân nào trống',
+            'context' => ['date' => today()->addDay()->toDateString()],
+        ])->assertJsonPath('intent', 'clarify_time')->assertJsonCount(0, 'suggestions');
+    }
+
+    public function test_unrequested_ai_date_is_ignored(): void
+    {
+        $this->mock(\App\Services\GeminiChatIntentService::class)
+            ->shouldReceive('interpret')->andReturn(['interpretation' => [
+                'intent' => 'find_slots',
+                'date' => today()->toDateString(),
+            ]]);
+        $this->postJson('/api/chat', ['message' => 'Tôi muốn đặt sân một giờ.'])
+            ->assertJsonPath('intent', 'clarify_date')
+            ->assertJsonPath('context.date', null)
+            ->assertJsonCount(0, 'suggestions');
+    }
+
     protected function setUp(): void
     {
         parent::setUp();
@@ -21,6 +64,33 @@ class BookingChatTest extends TestCase
             'services.gemini.enabled' => false,
             'services.gemini.api_key' => null,
         ]);
+    }
+
+    public function test_district_filter_handles_accents_numbers_and_empty_matches(): void
+    {
+        foreach (['Quận 10', 'Quận 1', 'Phường 16 Quận Gò Vấp'] as $i => $area) {
+            Court::create([
+                'code' => 'S0'.($i + 1),
+                'name' => 'Sân '.($i + 1),
+                'area' => $area,
+                'price' => 80000,
+                'opening_time' => '18:00',
+                'closing_time' => '22:00',
+                'status' => 'Hoạt động',
+            ]);
+        }
+
+        foreach (['Gò Vấp' => 'S03', 'go vap' => 'S03', 'Q.1' => 'S02'] as $area => $code) {
+            $response = $this->postJson('/api/chat', [
+                'message' => "Tối mai ở $area còn sân nào trống 1 tiếng không?",
+            ])->assertOk();
+
+            $this->assertSame([$code], collect($response->json('suggestions'))->pluck('court_code')->unique()->values()->all());
+        }
+
+        $this->postJson('/api/chat', [
+            'message' => 'Tối mai ở Quận 7 còn sân nào trống?',
+        ])->assertJsonCount(0, 'suggestions');
     }
 
     public function test_chat_recommends_real_bookable_slots_without_creating_a_booking(): void
@@ -203,7 +273,8 @@ class BookingChatTest extends TestCase
         $this->postJson('/api/chat', [
             'message' => 'Tìm lại giúp tôi',
             'context' => $first->json('context'),
-        ])->assertOk();
+        ])
+            ->assertOk();
     }
 
     public function test_stale_court_context_is_cleared_instead_of_returning_validation_error(): void
@@ -261,7 +332,9 @@ class BookingChatTest extends TestCase
         $this->postJson('/api/chat', ['message' => 'Giá sân bao nhiêu tiền?'])
             ->assertOk()
             ->assertJsonPath('intent', 'price_info')
-            ->assertJsonFragment(['message' => 'Giá sân hiện tại là 50.000đ/giờ. Bạn cho mình ngày và thời lượng để tìm lịch phù hợp nhé.']);
+            ->assertJsonFragment([
+                'message' => 'Giá sân hiện tại là 50.000đ/giờ. Bạn cho mình ngày và thời lượng để tìm lịch phù hợp nhé.',
+            ]);
 
         $this->assertDatabaseCount('bookings', 0);
     }
@@ -400,7 +473,13 @@ class BookingChatTest extends TestCase
         Http::fake([
             'generativelanguage.googleapis.com/*' => Http::response([
                 'candidates' => [[
-                    'content' => ['parts' => [['text' => json_encode($interpretation)]]],
+                    'content' => [
+                        'parts' => [
+                            [
+                                'text' => json_encode($interpretation),
+                            ],
+                        ],
+                    ],
                 ]],
             ]),
         ]);
@@ -435,7 +514,13 @@ class BookingChatTest extends TestCase
         Http::fake([
             'generativelanguage.googleapis.com/*' => Http::response([
                 'candidates' => [[
-                    'content' => ['parts' => [['text' => '{"intent":"find_slots"}']]],
+                    'content' => [
+                        'parts' => [
+                            [
+                                'text' => '{"intent":"find_slots"}',
+                            ],
+                        ],
+                    ],
                 ]],
             ]),
         ]);

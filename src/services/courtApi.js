@@ -82,9 +82,83 @@ export function cancelMyBooking(id) {
 
 export { requestApi };
 
+export async function createCourt(formData) {
+  const data = await requestApi('/admin/courts', {
+    method: 'POST',
+    body: formData,
+  });
+
+  return {
+    ...data,
+    court: normalizeCourt(data.court),
+  };
+}
+
+export async function maintenanceCourt(courtId, form) {
+  const data = await requestApi(`/admin/courts/${courtId}/maintenance`, {
+    method: 'PUT',
+    body: JSON.stringify({
+      reason: form.reason,
+      description: form.description,
+      start_date: form.startDate,
+      end_date: form.endDate,
+    }),
+  });
+
+  return {
+    ...data,
+    court: normalizeCourt(data.court),
+  };
+}
+
+export async function reopenCourt(courtId) {
+  const data = await requestApi(`/admin/courts/${courtId}/reopen`, {
+    method: 'PUT',
+  });
+
+  return {
+    ...data,
+    court: normalizeCourt(data.court),
+  };
+}
+
 export function getAvailableTimes(courtId, date) {
-  const query = new URLSearchParams({ court_id: courtId, date });
+  const query = new URLSearchParams({
+    court_id: courtId,
+    date,
+  });
+
   return requestApi(`/bookings/available-times?${query}`);
+}
+
+export function getWeatherRecommendation(courtId, date, duration) {
+  const query = new URLSearchParams({
+    court_id: courtId,
+    date,
+    duration,
+  });
+
+  return requestApi(`/weather/recommendation?${query}`);
+}
+
+export function sendBookingChat(payload, signal) {
+  return requestApi('/chat', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+    signal,
+  });
+}
+
+export async function updateCourtLocation(courtId, location) {
+  const data = await requestApi(`/admin/courts/${courtId}/location`, {
+    method: 'PATCH',
+    body: JSON.stringify(location),
+  });
+
+  return {
+    ...data,
+    court: normalizeCourt(data.court),
+  };
 }
 
 export function createBooking(form) {
@@ -99,16 +173,6 @@ export function previewBooking(form) {
     method: 'POST',
     body: JSON.stringify(form),
   });
-}
-
-export function getWeatherRecommendation(courtId, date, duration) {
-  const query = new URLSearchParams({
-    court_id: courtId,
-    date,
-    duration,
-  });
-
-  return requestApi(`/weather/recommendation?${query}`);
 }
 
 export function getMyBookings() {

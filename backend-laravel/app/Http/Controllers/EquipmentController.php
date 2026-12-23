@@ -332,6 +332,8 @@ class EquipmentController extends Controller
                         ->lockForUpdate()
                         ->first();
 
+                    abort_if(Court::whereKey($equipment->court_id)->where('maintenance_source', 'court')->exists(), 409,
+                        'Sân đã có lịch bảo trì thủ công.');
                     $affectedBookings =
                         Booking::with(
                             'user:id,name,email,phone'
@@ -445,7 +447,7 @@ class EquipmentController extends Controller
     ) {
         $data = $request->validate([
             'actual_cost' => [
-                'nullable',
+                'required',
                 'integer',
                 'min:0',
             ],
@@ -501,8 +503,7 @@ class EquipmentController extends Controller
 
                 $ticket->update([
                     'description' => $description,
-                    'actual_cost' => $data['actual_cost'] ??
-                        $ticket->estimated_cost,
+                    'actual_cost' => $data['actual_cost'],
                     'status' => 'completed',
                     'completed_at' => now(),
                 ]);

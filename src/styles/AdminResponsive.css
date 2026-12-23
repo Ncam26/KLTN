@@ -1,0 +1,94 @@
+@media (max-width: 900px) {
+  .stat-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .admin-app {
+    grid-template-columns: 76px 1fr;
+  }
+  .admin-sidebar {
+    padding: 22px 10px;
+  }
+  .admin-sidebar .brand {
+    margin: 0 auto 28px;
+    font-size: 0;
+  }
+  .admin-sidebar > p {
+    display: none;
+  }
+  .admin-sidebar > button:not(.brand) {
+    justify-content: center;
+    font-size: 0;
+  }
+  .admin-sidebar > button:not(.brand) svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+@media (max-width: 760px) {
+  .ai-box {
+    margin: 25px 22px 0;
+    padding: 18px;
+    align-items: start;
+    flex-wrap: wrap;
+  }
+  .ai-box button {
+    margin-left: 68px;
+  }
+  .booking-history article {
+    flex-wrap: wrap;
+  }
+  .booking-history span {
+    margin-left: 0;
+  }
+  .reminder-card {
+    align-items: start;
+    flex-wrap: wrap;
+  }
+  .reminder-card > span {
+    margin-left: 35px;
+  }
+  .admin-app {
+    grid-template-columns: 1fr;
+  }
+  .admin-sidebar {
+    min-height: auto;
+    padding: 12px;
+    flex-direction: row;
+    overflow-x: auto;
+  }
+  .admin-sidebar .brand,
+  .admin-sidebar .logout {
+    display: none;
+  }
+  .admin-sidebar > button:not(.brand) {
+    min-width: 45px;
+  }
+  .admin-main {
+    padding: 0 18px 30px;
+  }
+  .admin-top {
+    margin: 0 -18px 28px;
+    padding: 0 18px;
+  }
+  .admin-heading {
+    gap: 12px;
+    align-items: start;
+  }
+  .admin-heading h2 {
+    font-size: 22px;
+  }
+  .stat-grid {
+    grid-template-columns: 1fr;
+  }
+  .admin-table {
+    overflow-x: auto;
+  }
+  .admin-table article {
+    min-width: 720px;
+  }
+
+  .repair-dates {
+    grid-template-columns: 1fr;
+  }
+}

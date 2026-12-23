@@ -51,7 +51,11 @@ class BookingController extends Controller
             'date' => $data['date'],
             'opening_time' => substr((string) ($court->opening_time ?: '06:00'), 0, 5),
             'closing_time' => substr((string) ($court->closing_time ?: '22:00'), 0, 5),
-            'slots' => $availability->slots($court, $data['date']),
+            'slots' => collect($availability->slots($court, $data['date']))->map(
+                fn ($slot) => $slot + ['price' => $this->schedule->calculatePrice(
+                    $court, $slot['start_time'], $slot['end_time'], $data['date']
+                )]
+            ),
         ]);
     }
 
@@ -83,6 +87,12 @@ class BookingController extends Controller
             'promotion_code' => 'nullable|string|max:40',
             'weekdays' => 'required_if:booking_type,monthly|array|min:1|max:7',
             'weekdays.*' => 'integer|between:0,6|distinct',
+            'weekly_slots' => 'prohibited_unless:booking_type,monthly|array|list|min:1|max:7',
+            'weekly_slots.*' => 'array:day,start_time,end_time',
+            'weekly_slots.*.day' => 'required|integer|between:0,6|distinct',
+            'weekly_slots.*.start_time' => 'required|date_format:H:i',
+            'weekly_slots.*.end_time' => 'required|date_format:H:i',
+            'quoted_total' => 'nullable|integer|min:0',
             'payment_method' => [
                 'nullable',
                 Rule::in([
@@ -97,14 +107,21 @@ class BookingController extends Controller
             'pay_at_court';
 
         $dates = [$data['booking_date']];
+        $weekly = collect($data['weekly_slots'] ?? [])->keyBy('day');
         $seriesId = null;
         if (($data['booking_type'] ?? 'single') === 'monthly') {
             $seriesId = (string) Str::uuid();
+            $days = array_map('intval', $data['weekdays']);
+            abort_if(
+                isset($data['weekly_slots']) && ($weekly->count() !== count($days) || array_diff($days, $weekly->keys()->all())),
+                422,
+                'Mỗi thứ đã chọn phải có đúng một khung giờ.'
+            );
             $dates = [];
             $start = Carbon::parse($data['booking_date'])->startOfDay();
             $end = $start->copy()->addMonthNoOverflow();
             for ($day = $start->copy(); $day->lt($end); $day->addDay()) {
-                if (in_array($day->dayOfWeek, array_map('intval', $data['weekdays']), true)) {
+                if (in_array($day->dayOfWeek, $days, true)) {
                     $dates[] = $day->format('Y-m-d');
                 }
             }
@@ -126,6 +143,7 @@ class BookingController extends Controller
             $data,
             $paymentMethod,
             $dates,
+            $weekly,
             $seriesId,
             $isPreview
         ) {
@@ -138,12 +156,13 @@ class BookingController extends Controller
 
             $created = new Collection;
             foreach ($dates as $date) {
+                $slot = $weekly->get(Carbon::parse($date)->dayOfWeek, $data);
                 try {
                     $this->schedule->checkCourtAndTime(
                         $court,
                         $date,
-                        $data['start_time'],
-                        $data['end_time']
+                        $slot['start_time'],
+                        $slot['end_time']
                     );
                 } catch (HttpException $error) {
                     abort($error->getStatusCode(), 'Buổi '.$date.': '.$error->getMessage().' Chưa tạo lịch; hãy điều chỉnh ngày/giờ.');
@@ -151,8 +170,9 @@ class BookingController extends Controller
 
                 $totalPrice = $this->schedule->calculatePrice(
                     $court,
-                    $data['start_time'],
-                    $data['end_time']
+                    $slot['start_time'],
+                    $slot['end_time'],
+                    $date
                 );
 
                 $discount = 0;
@@ -170,8 +190,8 @@ class BookingController extends Controller
                     'booking_date' => $date,
                     'series_id' => $seriesId,
                     'booking_type' => $seriesId ? 'monthly' : 'single',
-                    'start_time' => $data['start_time'],
-                    'end_time' => $data['end_time'],
+                    'start_time' => $slot['start_time'],
+                    'end_time' => $slot['end_time'],
                     'total_price' => $totalPrice - $discount,
                     'discount_amount' => $discount,
                     'promotion_code' => $promotion?->code,
@@ -198,6 +218,12 @@ class BookingController extends Controller
                 }
                 $created->push($booking);
             }
+
+            abort_if(
+                isset($data['quoted_total']) && (int) $data['quoted_total'] !== (int) $created->sum('total_price'),
+                409,
+                'Giá đã thay đổi. Vui lòng tải lại và xem lại tổng tiền.'
+            );
 
             return $created;
         });
@@ -270,6 +296,7 @@ class BookingController extends Controller
             ], 422);
         }
 
+        abort_if(now()->gte(\Carbon\Carbon::parse($booking->booking_date->toDateString().' '.$booking->start_time)), 422, 'Đã qua giờ hủy sân.');
         $this->lifecycle->cancelBooking($booking, 'Khách hàng tự hủy');
 
         return response()->json([
@@ -302,6 +329,7 @@ class BookingController extends Controller
             abort(422, 'Chỉ báo chuyển khoản sau khi admin đã duyệt lịch.');
         }
 
+        abort_if($booking->payment_expires_at?->lte(now()), 422, 'Đã hết thời gian chuyển khoản.');
         if ($booking->payment_status === 'paid') {
             abort(422, 'Phiếu này đã được xác nhận thanh toán.');
         }
@@ -366,6 +394,7 @@ class BookingController extends Controller
                     'complete',
                     'cancel',
                     'mark_paid',
+                    'reject_transfer',
                 ]),
             ],
             'court_id' => 'nullable|exists:courts,id',
@@ -448,6 +477,14 @@ class BookingController extends Controller
                     $booking,
                     $data['reason'] ?? null
                 );
+            }
+
+            if ($action === 'reject_transfer') {
+                abort_unless($booking->status === 'confirmed' && $booking->payment_method === 'bank_transfer'
+                    && $booking->payment_status === 'pending' && trim($data['reason'] ?? '') !== '', 422,
+                    'Chỉ từ chối khoản đang đối soát và phải nhập lý do.');
+                $booking->update(['payment_status' => 'unpaid', 'action_reason' => $data['reason'],
+                    'payment_expires_at' => now()->addMinutes(15)]);
             }
 
             if ($action === 'mark_paid') {
@@ -546,7 +583,7 @@ class BookingController extends Controller
         $booking->update([
             'status' => 'confirmed',
             'action_reason' => null,
-            'payment_expires_at' => null,
+            'payment_expires_at' => $booking->payment_method === 'bank_transfer' ? now()->addMinutes(15) : null,
         ]);
 
         Notification::create([
@@ -618,7 +655,8 @@ class BookingController extends Controller
             'total_price' => $this->schedule->calculatePrice(
                 $court,
                 $data['start_time'],
-                $data['end_time']
+                $data['end_time'],
+                $data['booking_date']
             ),
             'action_reason' => $data['reason'],
         ]);

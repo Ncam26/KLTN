@@ -11,6 +11,7 @@ export function BookingDetailsDialog({
   setReason,
   rescheduleBooking,
   confirmBooking,
+  rejectTransfer,
   markBookingPaid,
   startBooking,
   completeBooking,
@@ -143,7 +144,7 @@ export function BookingDetailsDialog({
             </div>
 
             <label>
-              Lý do đổi lịch hoặc hủy
+              Lý do đổi lịch, hủy hoặc từ chối đối soát
               <textarea
                 rows={2}
                 value={reason}
@@ -183,7 +184,10 @@ export function BookingDetailsDialog({
               </button>
             )}
 
-          {selected.status === 'confirmed' && (
+          {selected.status === 'confirmed' && selected.payment_status === 'pending' && (
+            <button disabled={!reason.trim()} onClick={rejectTransfer}>Chưa nhận tiền – từ chối đối soát</button>
+          )}
+          {selected.status === 'confirmed' && selected.payment_status === 'paid' && (
             <button type="button" onClick={startBooking}>
               <Play size={16} />
               Bắt đầu sử dụng

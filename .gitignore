@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.vercel/
+.env*
+!.env.example
+.npm-codex-cache/
+*.log
+*.sqlite*
+*.sql

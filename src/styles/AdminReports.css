@@ -1,0 +1,87 @@
+.report-summary small {
+  color: #748078;
+}
+
+.customer-bookings article {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid #edf1ef;
+}
+
+.customer-bookings p {
+  margin: 5px 0 0;
+}
+
+.report-filter {
+  display: flex;
+  gap: 13px;
+  align-items: end;
+  padding: 17px;
+  margin-bottom: 18px;
+  background: white;
+  border: 1px solid #e1eae6;
+  border-radius: 14px;
+}
+
+.report-filter label {
+  display: grid;
+  gap: 6px;
+  font-weight: 700;
+}
+
+.report-bar-row {
+  display: grid;
+  grid-template-columns:
+    minmax(130px, 180px)
+    1fr
+    110px;
+  gap: 12px;
+  align-items: center;
+  margin-top: 15px;
+}
+
+.report-bar-row > div {
+  height: 10px;
+  overflow: hidden;
+  background: #e8efec;
+  border-radius: 10px;
+}
+
+.report-bar-row i {
+  display: block;
+  height: 100%;
+  min-width: 3px;
+  background: #0ba383;
+  border-radius: 10px;
+}
+
+.report-bar-row b {
+  text-align: right;
+}
+
+.peak-panel {
+  margin-top: 18px;
+}
+
+.peak-hours {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.peak-hours article {
+  display: grid;
+  min-width: 130px;
+  gap: 5px;
+  padding: 14px;
+  background: #f3f8f6;
+  border-radius: 12px;
+}
+
+.peak-hours span {
+  color: #0a987b;
+  font-size: 12px;
+  font-weight: 800;
+}

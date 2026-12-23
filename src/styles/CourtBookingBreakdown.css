@@ -1,0 +1,52 @@
+.court-breakdown {
+  border-bottom: 1px solid #deebe6;
+}
+.court-breakdown summary {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(24px, 1fr) auto auto;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 4px;
+  cursor: pointer;
+}
+.court-breakdown summary::-webkit-details-marker {
+  display: none;
+}
+.court-breakdown summary:hover,
+.court-breakdown[open] summary {
+  color: #076951;
+}
+.court-breakdown summary:focus-visible {
+  outline: 2px solid #078365;
+}
+.court-breakdown-bar {
+  height: 7px;
+  border-radius: 8px;
+  background: #e8efec;
+  overflow: hidden;
+}
+.court-breakdown-bar i {
+  display: block;
+  height: 100%;
+  background: #0b9677;
+}
+.court-breakdown[open] .court-breakdown-arrow {
+  transform: rotate(180deg);
+}
+.court-breakdown dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr));
+  gap: 12px;
+  padding: 14px;
+  margin: 0 0 12px;
+  background: #f3f8f6;
+  border-radius: 10px;
+}
+.court-breakdown dt {
+  font-size: 0.85rem;
+  color: #456056;
+}
+.court-breakdown dd {
+  margin: 3px 0 0;
+  font-weight: 650;
+}

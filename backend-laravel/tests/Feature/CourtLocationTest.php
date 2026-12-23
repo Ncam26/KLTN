@@ -54,6 +54,7 @@ class CourtLocationTest extends TestCase
         $this->patchJson("/api/admin/courts/{$court->id}/location", [
             'latitude' => 95,
             'longitude' => null,
-        ])->assertUnprocessable();
+        ])
+            ->assertUnprocessable();
     }
 }

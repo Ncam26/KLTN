@@ -1,0 +1,77 @@
+.filter-select {
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid #cce5da;
+  border-radius: 9px;
+  background: #fff;
+  color: var(--green);
+  font-weight: 800;
+  font-size: 12px;
+}
+
+.admin-hint {
+  margin: -8px 0 18px;
+  max-width: 720px;
+}
+
+.equipment-table article {
+  grid-template-columns: 1fr 120px 320px;
+  min-height: 72px;
+}
+
+.equipment-table small {
+  margin-left: 6px;
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 11px;
+}
+
+.danger {
+  padding: 5px 8px;
+  border-radius: 6px;
+  color: #b42318;
+  background: #fee4e2;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.admin-table img {
+  width: 65px;
+  height: 52px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.admin-table b {
+  font-size: 13px;
+}
+
+.admin-table p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.admin-table strong {
+  color: #34463d;
+  font-size: 12px;
+}
+
+.admin-table article > button {
+  padding: 7px 8px;
+  border: 1px solid #cce5da;
+  border-radius: 7px;
+  color: var(--green);
+  background: #f5fdf9;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.maintenance {
+  padding: 5px 8px;
+  border-radius: 6px;
+  color: #bd7815;
+  background: #fff2db;
+  font-size: 11px;
+  font-weight: 800;
+}

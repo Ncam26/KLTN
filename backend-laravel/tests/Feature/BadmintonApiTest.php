@@ -27,10 +27,11 @@ class BadmintonApiTest extends TestCase
         $this->postJson('/api/register', [
             'name' => 'Nguyễn Văn A',
             'email' => 'nguyenvana@example.com',
-            'phone' => '0900000000',
+            'phone' => '0901234567',
             'password' => 'Password123',
             'password_confirmation' => 'Password123',
-        ])->assertCreated()
+        ])
+            ->assertCreated()
             ->assertJsonStructure(['message', 'user']);
 
         $this->assertDatabaseHas('users', [
@@ -44,7 +45,8 @@ class BadmintonApiTest extends TestCase
         $user = User::factory()->create(['role' => 'user']);
         Sanctum::actingAs($user);
 
-        $this->getJson('/api/admin/dashboard')->assertForbidden();
+        $this->getJson('/api/admin/dashboard')
+            ->assertForbidden();
     }
 
     public function test_booking_cannot_overlap(): void
@@ -66,9 +68,12 @@ class BadmintonApiTest extends TestCase
             'end_time' => '19:30',
         ];
 
-        $first = $this->postJson('/api/bookings', $booking)->assertCreated()->json('booking.id');
+        $first = $this->postJson('/api/bookings', $booking)
+            ->assertCreated()
+            ->json('booking.id');
         Booking::findOrFail($first)->update(['status' => 'confirmed']);
-        $this->postJson('/api/bookings', $booking)->assertStatus(409);
+        $this->postJson('/api/bookings', $booking)
+            ->assertStatus(409);
     }
 
     public function test_acb_transfer_requires_approval_before_qr_and_payment(): void
@@ -97,17 +102,21 @@ class BadmintonApiTest extends TestCase
             'start_time' => '19:00',
             'end_time' => '20:00',
             'payment_method' => 'bank_transfer',
-        ])->assertCreated()
+        ])
+            ->assertCreated()
             ->assertJsonPath('booking.payment_method', 'bank_transfer')
             ->assertJsonMissingPath('bank_transfer');
 
         $bookingId = $response->json('booking.id');
-        $this->putJson("/api/bookings/{$bookingId}/transfer-submitted")->assertUnprocessable();
+        $this->putJson("/api/bookings/{$bookingId}/transfer-submitted")
+            ->assertUnprocessable();
         Sanctum::actingAs($admin);
         $this->putJson("/api/admin/bookings/{$bookingId}/process", ['action' => 'confirm'])
-            ->assertOk()->assertJsonPath('booking.payment_status', 'unpaid');
+            ->assertOk()
+            ->assertJsonPath('booking.payment_status', 'unpaid');
         Sanctum::actingAs($customer);
-        $history = $this->getJson('/api/my-bookings')->assertOk();
+        $history = $this->getJson('/api/my-bookings')
+            ->assertOk();
         $qrUrl = $history->json('0.bank_transfer.qr_url');
         $history->assertJsonPath('0.bank_transfer.amount', 90000);
 
@@ -118,7 +127,8 @@ class BadmintonApiTest extends TestCase
 
         $this->putJson(
             "/api/bookings/{$bookingId}/transfer-submitted"
-        )->assertOk();
+        )
+            ->assertOk();
 
         $this->assertDatabaseHas('bookings', [
             'id' => $bookingId,
@@ -134,7 +144,8 @@ class BadmintonApiTest extends TestCase
         $this->putJson(
             "/api/admin/bookings/{$bookingId}/process",
             ['action' => 'mark_paid']
-        )->assertOk()
+        )
+            ->assertOk()
             ->assertJsonPath('email_sent', true)
             ->assertJsonPath('booking.status', 'confirmed')
             ->assertJsonPath('booking.payment_status', 'paid');
@@ -176,7 +187,8 @@ class BadmintonApiTest extends TestCase
                 'court_id' => $court->id,
                 'date' => $date,
             ])
-        )->assertOk();
+        )
+            ->assertOk();
 
         $this->assertDatabaseHas('bookings', [
             'id' => $booking->id,
@@ -214,12 +226,14 @@ class BadmintonApiTest extends TestCase
         $this->putJson(
             "/api/admin/bookings/{$booking->id}/process",
             ['action' => 'confirm']
-        )->assertOk();
+        )
+            ->assertOk();
 
         $this->putJson(
             "/api/admin/bookings/{$booking->id}/process",
             ['action' => 'mark_paid']
-        )->assertOk();
+        )
+            ->assertOk();
 
         $this->assertDatabaseHas('bookings', [
             'id' => $booking->id,
@@ -261,6 +275,7 @@ class BadmintonApiTest extends TestCase
                 'start_date' => $date,
                 'end_date' => $date,
             ]
-        )->assertStatus(409);
+        )
+            ->assertStatus(409);
     }
 }

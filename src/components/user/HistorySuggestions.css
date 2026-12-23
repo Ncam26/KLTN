@@ -1,0 +1,43 @@
+.history-hours {
+  margin: 1rem 0;
+  padding: 1rem;
+  background: #f0faf6;
+  border: 1px solid #c5e7da;
+  border-radius: 14px;
+  color: #154a40;
+}
+
+.history-hours p {
+  margin: .25rem 0 .75rem;
+  font-size: .88rem;
+}
+
+.history-hours div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+  gap: .6rem;
+}
+
+.history-hours button {
+  padding: .75rem;
+  background: white;
+  border: 1px solid #93cabb;
+  color: #075e51;
+  border-radius: 10px;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+}
+
+.history-hours button:hover,
+.history-hours button[aria-pressed="true"] {
+  background: #087760;
+  color: white;
+}
+
+.history-hours small {
+  display: block;
+  margin-top: .25rem;
+  font-weight: 400;
+}

@@ -1,6 +1,5 @@
-import './CourtDetails.css';
-import { CourtAvailability } from './CourtAvailability';
 import { CourtImage } from '../CourtImage';
+import './CourtDetails.css';
 import { ChevronRight, Heart, MapPin, Star, Wrench } from 'lucide-react';
 import { formatDate, isMaintenance } from '../../utils';
 
@@ -10,7 +9,7 @@ export function CourtCard({ court, selectCourt, favorite, toggleFavorite }) {
   return (
     <article className={`court-card${closed ? ' closed' : ''}`}>
       <div className="image-wrap">
-        <CourtImage src={court.image} alt={court.name} code={court.code} />
+<CourtImage src={court.image} alt={court.name} code={court.code} />
         {closed && <span className="court-status-badge">Bảo trì</span>}
         <span className="distance">
           <MapPin size={13} /> {court.area.split(',')[0]}
@@ -59,7 +58,7 @@ export function CourtCard({ court, selectCourt, favorite, toggleFavorite }) {
               </div>
               <div>
                 <dt>Giá mỗi giờ</dt>
-                <dd>{Number(court.price).toLocaleString('vi-VN')}đ</dd>
+                <dd>{Number(court.price).toLocaleString('vi-VN')}đ {court.rate_bands?.length ? '(cơ bản)' : ''}</dd>
               </div>
               <div>
                 <dt>Mã sân</dt>
@@ -75,15 +74,19 @@ export function CourtCard({ court, selectCourt, favorite, toggleFavorite }) {
               </div>
             </dl>
             {court.description && <p>{court.description}</p>}
-            <CourtAvailability court={court} />
+            {!closed && (
+              <button type="button" onClick={() => selectCourt(court)}>
+                Xem lịch giờ trống <ChevronRight size={15} aria-hidden="true" />
+              </button>
+            )}
           </div>
         </details>
         <div className="card-bottom">
           <strong>
-            {court.price.toLocaleString('vi-VN')}đ <small>/ giờ</small>
+            {court.price.toLocaleString('vi-VN')}đ <small>/ giờ{court.rate_bands?.length ? ' cơ bản' : ''}</small>
           </strong>
-          <button disabled={closed} onClick={() => selectCourt(court)}>
-            {closed ? 'Đang bảo trì' : 'Đặt sân'}
+          <button onClick={() => selectCourt(court)}>
+            {closed ? 'Xem lịch ngày khác' : 'Đặt sân'}
             {!closed && <ChevronRight size={15} />}
           </button>
         </div>

@@ -49,6 +49,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::middleware('admin')
         ->prefix('admin')
         ->group(function () {
+            Route::patch('/courts/{court}/rates', [CourtController::class, 'rates']);
             Route::get('/promotions', [PromotionController::class, 'adminIndex']);
             Route::get('/reports/customer-types', [CustomerReportController::class, 'index']);
             Route::post('/promotions', [PromotionController::class, 'save']);

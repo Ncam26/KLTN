@@ -49,7 +49,21 @@ class BookingBankTransferService
 
     public function expireOldBankTransfers(): void
     {
-        Booking::where('status', 'pending')
+        $now = now();
+        // Hết hạn cả chuỗi chờ duyệt nếu buổi đầu đã qua.
+        $past = Booking::where('status', 'pending')->where(function ($q) use ($now) {
+            $q->whereDate('booking_date', '<', $now->toDateString())
+                ->orWhere(function ($q) use ($now) {
+                    $q->whereDate('booking_date', $now->toDateString())->where('start_time', '<=', $now->format('H:i:s'));
+                });
+        });
+        $series = (clone $past)->whereNotNull('series_id')->distinct()->pluck('series_id');
+        $expired = ['status' => 'cancelled', 'action_reason' => 'Hết hạn chờ duyệt'];
+        (clone $past)->whereNull('series_id')->update($expired);
+        if ($series->isNotEmpty()) {
+            Booking::whereIn('series_id', $series)->where('status', 'pending')->update($expired);
+        }
+        Booking::whereIn('status', ['pending', 'confirmed'])
             ->where('payment_method', 'bank_transfer')
             ->where('payment_status', 'unpaid')
             ->whereNotNull('payment_expires_at')

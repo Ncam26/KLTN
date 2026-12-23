@@ -1,4 +1,3 @@
-import '../../styles/AdminBookings.css';
 import { useState } from 'react';
 import { needsBankCheck, useAdminBookings } from './useAdminBookings';
 import { TransferAlerts } from './TransferAlerts';
@@ -263,6 +262,7 @@ export function AdminBookings({ courts, showNotice }) {
           setReason={setReason}
           rescheduleBooking={rescheduleBooking}
           confirmBooking={confirmBooking}
+          rejectTransfer={() => runAction('reject_transfer', { reason: reason.trim() })}
           markBookingPaid={markBookingPaid}
           startBooking={startBooking}
           completeBooking={completeBooking}

@@ -13,6 +13,7 @@ class Court extends Model
         'latitude',
         'longitude',
         'price',
+        'rate_bands',
         'opening_time',
         'closing_time',
         'amenities',
@@ -28,6 +29,7 @@ class Court extends Model
 
     protected $casts = [
         'price' => 'integer',
+        'rate_bands' => 'array',
         'rating' => 'float',
         'amenities' => 'array',
         'latitude' => 'float',

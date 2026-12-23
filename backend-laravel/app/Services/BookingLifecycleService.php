@@ -25,6 +25,10 @@ class BookingLifecycleService
             );
         }
 
+        $day = $booking->booking_date->toDateString();
+        abort_unless(now()->gte(\Carbon\Carbon::parse($day.' '.$booking->start_time)->subMinutes(15))
+            && now()->lt(\Carbon\Carbon::parse($day.' '.$booking->end_time)), 422,
+            'Chỉ nhận sân từ 15 phút trước giờ chơi đến trước giờ kết thúc.');
         if ($booking->payment_status !== 'paid') {
             abort(
                 422,

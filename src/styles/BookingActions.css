@@ -1,0 +1,92 @@
+.dashboard-panel-title > button:hover {
+  color: white;
+  background: #089579;
+  border-color: #089579;
+  transform: translateY(-1px);
+}
+
+.dashboard-panel-title > button:active {
+  transform: translateY(0);
+}
+.booking-process-actions > button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 42px;
+  padding: 10px 16px;
+  color: white;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  background: #0a967a;
+  border: 1px solid #0a967a;
+  border-radius: 10px;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.booking-process-actions > button:hover {
+  background: #087d67;
+  border-color: #087d67;
+  box-shadow: 0 6px 15px rgba(10, 150, 122, 0.18);
+  transform: translateY(-1px);
+}
+
+.booking-process-actions > button:active {
+  box-shadow: none;
+  transform: translateY(0);
+}
+
+/* Nút xác nhận thanh toán */
+.booking-process-actions > button.reopen {
+  color: #08745f;
+  background: #dff7ef;
+  border-color: #bce9dc;
+}
+
+.booking-process-actions > button.reopen:hover {
+  color: white;
+  background: #089579;
+  border-color: #089579;
+}
+
+/* Nút hủy phiếu */
+.booking-process-actions > button.danger-button {
+  color: #bd3535;
+  background: #ffe7e7;
+  border-color: #ffcaca;
+}
+
+.booking-process-actions > button.danger-button:hover {
+  color: white;
+  background: #d84b4b;
+  border-color: #d84b4b;
+}
+
+.booking-process-actions > button:disabled {
+  color: #8a9690;
+  background: #e8eeeb;
+  border-color: #e0e7e3;
+  box-shadow: none;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.my-booking-info small {
+  display: block;
+  margin-top: 7px;
+  color: #718078;
+}
+
+.booking-admin-notice {
+  margin: 14px 0 18px;
+  padding: 13px 16px;
+  color: #08745f;
+  border: 1px solid #bce9dc;
+  border-radius: 11px;
+  background: #effaf6;
+}

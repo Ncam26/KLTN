@@ -33,7 +33,10 @@ class CourtAvailabilityService
             ->where('status', 'in_progress')
             ->where('blocks_court', true)
             ->whereDate('start_date', '<=', $date)
-            ->whereDate('expected_end_date', '>=', $date)
+            ->where(function ($query) use ($date) {
+                $query->whereDate('expected_end_date', '>=', $date)
+                    ->orWhereDate('expected_end_date', '<', today());
+            })
             ->exists();
         $isMaintenanceDate = $hasBlockingRepair || (
             $court->status === 'Bảo trì' &&

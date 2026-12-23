@@ -772,7 +772,7 @@ class AdminController extends Controller
 
     private function expireOldBankTransfers(): void
     {
-        Booking::where('status', 'pending')
+        Booking::whereIn('status', ['pending', 'confirmed'])
             ->where('payment_method', 'bank_transfer')
             ->where('payment_status', 'unpaid')
             ->whereNotNull('payment_expires_at')

@@ -1,0 +1,35 @@
+.empty {
+  padding: 75px 24px;
+  text-align: center;
+  border: 1px dashed #bcd9cd;
+  border-radius: 17px;
+  background: #fff;
+}
+
+.empty-icon {
+  width: 68px;
+  height: 68px;
+  margin: auto;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--green);
+  background: #e3f8ef;
+}
+
+.empty h2 {
+  margin: 17px 0 7px;
+  font-size: 20px;
+}
+
+.empty p {
+  margin: 0 0 21px;
+  color: #748078;
+  font-size: 13px;
+}
+
+.empty button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}

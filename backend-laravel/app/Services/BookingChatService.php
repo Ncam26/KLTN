@@ -59,7 +59,15 @@ class BookingChatService
             'fallback' => ! $handledLocally && ! $interpretation,
             'fallback_reason' => $aiResult['fallback_reason'] ?? null,
         ];
+        $parsed = $context;
         $context = $this->applyInterpretation($context, $interpretation);
+        $dateHint = '/\b(thu (hai|ba|tu|nam|sau|bay|[2-7])|chu nhat|ngay (gan nhat|\d+)|tuan sau|mot ngay nua)\b/';
+        $previous = collect($history)->where('role', 'user')->pluck('content')->implode(' ');
+        if ($parsed['date'] || (! preg_match($dateHint, $plain)
+            && ! preg_match('/\bngay (nao )?gan nhat\b/', $this->plain($previous)))) {
+            $context['date'] = $parsed['date'];
+        }
+        $timeError = (new ChatTimeFilter)->apply($message, $parsed, $context);
         $intent = $interpretation['intent'] ?? $localIntent;
         $wantsWeather = ($interpretation['include_weather'] ?? false) ||
             $intent === 'weather' ||
@@ -74,6 +82,9 @@ class BookingChatService
             $history
         );
 
+        if (($timeError || ! empty($context['start_times'])) && ! $handledLocally) {
+            $intent = 'find_slots';
+        }
         $information = $this->informationResponse(
             $intent,
             $plain,
@@ -91,6 +102,10 @@ class BookingChatService
                 $mode,
                 $meta
             );
+        }
+
+        if ($timeError) {
+            return $this->response($timeError, 'clarify_time', $context, [], null, $mode, $meta);
         }
 
         if (! $context['date']) {
@@ -179,19 +194,20 @@ class BookingChatService
             $query->where('id', '!=', (int) $excludeCourtId);
         }
 
-        if ($context['max_price']) {
-            $query->where(
-                'price',
-                '<=',
-                intdiv((int) $context['max_price'], $context['duration'])
-            );
-        }
+        $pricing = app(BookingScheduleService::class);
 
-        $courts = $query->get();
+        $district = $this->district($plain);
+        $courts = $query->get()->filter(
+            fn (Court $court): bool => $district === null
+                || $this->district($this->plain((string) $court->area)) === $district
+        );
         $suggestions = [];
 
         foreach ($courts as $court) {
             foreach ($this->availability->bookableStarts($court, $context['date'], $context['duration']) as $startTime) {
+                if (! empty($context['start_times']) && ! in_array($startTime, $context['start_times'], true)) {
+                    continue;
+                }
                 if ($context['earliest_time'] && $startTime < $context['earliest_time']) {
                     continue;
                 }
@@ -203,6 +219,10 @@ class BookingChatService
                 $endTime = Carbon::createFromFormat('H:i', $startTime)
                     ->addHours($context['duration'])
                     ->format('H:i');
+                $total = $pricing->calculatePrice($court, $startTime, $endTime, $context['date']);
+                if ($context['max_price'] && $total > $context['max_price']) {
+                    continue;
+                }
                 $suggestions[] = [
                     'court_id' => $court->id,
                     'court_name' => $court->name,
@@ -212,8 +232,8 @@ class BookingChatService
                     'duration' => $context['duration'],
                     'start_time' => $startTime,
                     'end_time' => $endTime,
-                    'price_per_hour' => (int) $court->price,
-                    'total_price' => (int) $court->price * $context['duration'],
+                    'price_per_hour' => (int) round($total / $context['duration']),
+                    'total_price' => $total,
                     'reason' => 'Khung giờ đang trống theo lịch sân hiện tại.',
                 ];
             }
@@ -332,6 +352,7 @@ class BookingChatService
                 : null,
             'period' => $context['period'] ?? 'any',
             'earliest_time' => $context['earliest_time'] ?? null,
+            'start_times' => $context['start_times'] ?? [],
             'max_price' => isset($context['max_price']) ? (int) $context['max_price'] : null,
             '_invalid_date' => false,
         ];
@@ -360,6 +381,7 @@ class BookingChatService
             $this->hasPhrase($plain, 'bat ky gio nao')) {
             $next['period'] = 'any';
             $next['earliest_time'] = null;
+            $next['start_times'] = [];
         }
 
         if ($this->hasPhrase($plain, 'san nao cung duoc') ||
@@ -474,6 +496,27 @@ class BookingChatService
         }
 
         return $next;
+    }
+
+    private function district(string $plain): ?string
+    {
+        if (preg_match('/\b(?:quan|q)\.?\s*0?([1-9]|1[0-2])\b/', $plain, $match)) {
+            return 'quan '.$match[1];
+        }
+
+        $names = [
+            'go vap', 'binh thanh', 'phu nhuan', 'tan binh', 'tan phu',
+            'binh tan', 'thu duc', 'binh chanh', 'hoc mon', 'cu chi',
+            'nha be', 'can gio',
+        ];
+
+        foreach ($names as $name) {
+            if ($this->hasPhrase($plain, $name)) {
+                return $name;
+            }
+        }
+
+        return null;
     }
 
     private function applyInterpretation(array $context, ?array $interpretation): array
@@ -799,6 +842,7 @@ class BookingChatService
         }
 
         return preg_match('/\b(?:tim|kiem|goi y)\b.{0,30}\bsan\b/', $plain) === 1 ||
+            preg_match('/\b\d{1,2}\s*(?:gio|h|:\d\d)\b/', $message) === 1 ||
             preg_match('/\b(?:thu\s*(?:2|3|4|5|6|7)|chu nhat)\b/', $plain) === 1 ||
             preg_match('/\b[1-3]\s*(?:gio|tieng|h)\b/', $plain) === 1 ||
             preg_match('/\b\d{1,2}[\/\-]\d{1,2}(?:[\/\-]\d{4})?\b/', $plain) === 1;

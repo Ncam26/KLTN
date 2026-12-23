@@ -1,0 +1,27 @@
+.weekly-plan, .rate-summary {
+  margin: 12px 0;
+  padding: 14px;
+  border-radius: 12px;
+  background: #f1f8f5;
+  color: #204c40;
+}
+.weekly-plan p, .rate-summary p { margin: 10px 0; font-size: 14px; }
+.weekly-line {
+  display: grid;
+  grid-template-columns: 110px 120px 100px 1fr;
+  gap: 10px;
+  padding: 8px 0;
+  align-items: center;
+  border-bottom: 1px solid #d6e8de;
+}
+.weekly-line label { display: flex; align-items: center; gap: 7px; cursor: pointer; }
+.weekly-line input[type=checkbox] { width: 17px; height: 17px; accent-color: #007e63; }
+.weekly-line select { min-width: 0; padding: 8px; background: white; color: inherit; border: 1px solid #bad8cc; border-radius: 8px; }
+.rate-summary summary { cursor: pointer; font-weight: 600; }
+.rate-summary table { width: 100%; font-size: 14px; text-align: left; margin-top: 12px; }
+.rate-summary td, .rate-summary th { padding: 5px; }
+@media (max-width: 650px) {
+  .weekly-line { grid-template-columns: 1fr 1fr; font-size: 14px; }
+  .rate-summary { padding: 8px; }
+  .rate-summary table { font-size: 12px; }
+}

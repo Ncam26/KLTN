@@ -19,7 +19,7 @@ class TransactionalMailServiceTest extends TestCase
         config([
             'services.transactional_mail.driver' => 'brevo',
             'services.brevo.api_key' => 'test-brevo-key',
-            'services.brevo.sender_email' => 'mailer@example.com',
+            'services.brevo.sender_email' => 'anhminh20221@gmail.com',
             'services.brevo.sender_name' => 'Sân Minh Tiến',
             'services.brevo.endpoint' => 'https://api.brevo.com/v3/smtp/email',
             'services.brevo.timeout' => 15,
@@ -46,7 +46,7 @@ class TransactionalMailServiceTest extends TestCase
 
             return $request->url() === 'https://api.brevo.com/v3/smtp/email'
                 && $request->hasHeader('api-key', 'test-brevo-key')
-                && $data['sender']['email'] === 'mailer@example.com'
+                && $data['sender']['email'] === 'anhminh20221@gmail.com'
                 && $data['to'][0]['email'] === 'customer@example.com'
                 && str_contains($data['htmlContent'], '123456');
         });

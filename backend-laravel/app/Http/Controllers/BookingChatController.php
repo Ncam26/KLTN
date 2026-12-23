@@ -19,6 +19,8 @@ class BookingChatController extends Controller
             'context.duration' => ['nullable', 'integer', 'min:1', 'max:3'],
             'context.period' => ['nullable', Rule::in(['any', 'morning', 'afternoon', 'evening'])],
             'context.earliest_time' => ['nullable', 'date_format:H:i'],
+            'context.start_times' => ['nullable', 'array', 'max:2'],
+            'context.start_times.*' => ['date_format:H:i'],
             'context.max_price' => ['nullable', 'integer', 'min:1000', 'max:10000000'],
             'history' => ['nullable', 'array', 'max:8'],
             'history.*.role' => ['required_with:history', Rule::in(['user', 'assistant'])],

@@ -75,7 +75,10 @@ class BookingScheduleService
             ->where('status', 'in_progress')
             ->where('blocks_court', true)
             ->whereDate('start_date', '<=', $date)
-            ->whereDate('expected_end_date', '>=', $date)
+            ->where(function ($query) use ($date) {
+                $query->whereDate('expected_end_date', '>=', $date)
+                    ->orWhereDate('expected_end_date', '<', today());
+            })
             ->exists();
 
         $isMaintenanceDate =
@@ -131,22 +134,26 @@ class BookingScheduleService
     public function calculatePrice(
         Court $court,
         string $startTime,
-        string $endTime
-    ) {
-        $start = Carbon::createFromFormat(
-            'H:i',
-            substr($startTime, 0, 5)
-        );
+        string $endTime,
+        string $date
+    ): int {
+        $from = $this->minutes($startTime);
+        $to = $this->minutes($endTime);
+        $column = Carbon::parse($date)->isWeekend() ? 'weekend' : 'weekday';
+        $amount = ($to - $from) * $court->price;
 
-        $end = Carbon::createFromFormat(
-            'H:i',
-            substr($endTime, 0, 5)
-        );
+        // Only replace the base rate for minutes inside a configured band.
+        foreach ($court->rate_bands ?? [] as $band) {
+            $left = max($from, $this->minutes($band['from']));
+            $right = min($to, $this->minutes($band['to']));
+            $amount += max(0, $right - $left) * ($band[$column] - $court->price);
+        }
 
-        $minutes = $start->diffInMinutes($end);
+        return (int) round($amount / 60);
+    }
 
-        return (int) round(
-            $court->price * ($minutes / 60)
-        );
+    private function minutes(string $time): int
+    {
+        return (int) substr($time, 0, 2) * 60 + (int) substr($time, 3, 2);
     }
 }

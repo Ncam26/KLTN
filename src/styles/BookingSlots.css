@@ -1,0 +1,162 @@
+/* =========================
+   KHUNG GIỜ THẬT
+========================= */
+
+.real-times button {
+  min-width: 125px;
+  height: auto;
+  min-height: 51px;
+  padding: 8px 10px;
+}
+
+.real-times button > span {
+  display: grid;
+  gap: 3px;
+}
+
+.real-times button small {
+  color: #aa5252;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.real-times button.booked-slot {
+  border-color: #ecd1d1;
+  color: #9c6b6b;
+  background: #fff4f4;
+  opacity: 0.75;
+}
+
+.real-times button.selected-range {
+  opacity: 1;
+}
+
+.booking-loading,
+.booking-empty-time {
+  padding: 25px;
+  text-align: center;
+  border: 1px dashed #c9ddd4;
+  border-radius: 10px;
+  color: #718078;
+  background: #f8fbf9;
+  font-size: 12px;
+}
+
+.slot-note {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  color: #718078;
+  font-size: 10px;
+}
+
+.payment-method-picker {
+  margin-top: 14px;
+  padding: 16px;
+  border: 1px solid #d9e8e1;
+  border-radius: 12px;
+  background: #f9fcfa;
+}
+
+.payment-method-picker h3 {
+  margin: 0 0 12px;
+  font-size: 14px;
+}
+
+.payment-method-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.payment-method-options > button {
+  min-height: 68px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  color: #526158;
+  border: 1px solid #d7e3dd;
+  border-radius: 10px;
+  background: white;
+  cursor: pointer;
+}
+
+.payment-method-options > button.chosen {
+  color: #08755f;
+  border-color: #0a987b;
+  background: #eaf9f3;
+  box-shadow: 0 0 0 2px #0a987b15;
+}
+
+.payment-method-options span {
+  display: grid;
+  gap: 3px;
+}
+
+.payment-method-options small,
+.payment-method-picker > p {
+  color: #65756d;
+  font-size: 11px;
+}
+
+.payment-method-picker > p {
+  margin: 10px 0 0;
+}
+
+.slot-dot {
+  width: 9px;
+  height: 9px;
+  margin-left: 8px;
+  border-radius: 50%;
+}
+
+.slot-dot:first-child {
+  margin-left: 0;
+}
+
+.slot-dot.available {
+  border: 1px solid #8cad9e;
+  background: #ffffff;
+}
+
+.slot-dot.selected {
+  background: var(--green);
+}
+
+.slot-dot.unavailable {
+  background: #e7b4b4;
+}
+
+@media (max-width: 700px) {
+  .court-form-row,
+  .booking-options {
+    grid-template-columns: 1fr;
+  }
+
+  .duration-picker > div {
+    width: 100%;
+  }
+
+  .real-times button {
+    flex: 1;
+    min-width: 120px;
+  }
+
+  .weather-suggestions {
+    grid-template-columns: 1fr;
+  }
+
+  .weather-suggestions button {
+    text-align: center;
+  }
+}
+.equipment-toolbar {
+  margin-bottom: 16px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}

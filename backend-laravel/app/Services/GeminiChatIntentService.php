@@ -133,6 +133,8 @@ Quy tắc:
 - Nếu khách vừa hỏi lịch trống vừa nói giá/ngày/giờ thì chọn find_slots.
 - Nếu hỏi thời tiết để chọn giờ thì chọn weather và include_weather=true.
 - Chuyển ngày tương đối thành YYYY-MM-DD dựa trên ngày hiện tại được cung cấp.
+- Nếu khách chưa nêu ngày và ngữ cảnh chưa có ngày, trả date=null, không tự chọn hôm nay.
+- Với hai mốc giờ không có từ nối, không tự suy diễn thời lượng hay mở rộng sang cả buổi.
 - duration chỉ từ 1 đến 3 giờ. Không rõ thì null.
 - period: any, morning, afternoon, evening hoặc null.
 - earliest_time là giờ bắt đầu sớm nhất dạng HH:MM khi khách nói “sau/từ mấy giờ”; không rõ thì null.

@@ -148,7 +148,8 @@ class WeatherRecommendationTest extends TestCase
             'court_id' => $court->id,
             'date' => $date,
             'duration' => 1,
-        ]))->assertOk();
+        ]))
+            ->assertOk();
 
         $suggestions = collect($response->json('suggestions'));
 

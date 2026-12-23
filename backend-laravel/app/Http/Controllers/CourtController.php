@@ -6,6 +6,7 @@ use App\Models\Booking;
 use App\Models\Court;
 use App\Models\RepairTicket;
 use App\Services\CourtAvailabilityService;
+use App\Services\BookingScheduleService;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
@@ -36,10 +37,18 @@ class CourtController extends Controller
             ->get();
 
         $courts = $courts->filter(function ($court) use ($filters) {
-            if (isset($filters['min_price']) && $court->price < $filters['min_price']) {
+            $price = $court->price;
+            if (! empty($filters['date'])) {
+                $hours = (int) ($filters['duration'] ?? 1);
+                $end = \Carbon\Carbon::parse($filters['start_time'])->addHours($hours);
+                $price = app(BookingScheduleService::class)->calculatePrice(
+                    $court, $filters['start_time'], $end->format('H:i'), $filters['date']
+                ) / $hours;
+            }
+            if (isset($filters['min_price']) && $price < $filters['min_price']) {
                 return false;
             }
-            if (isset($filters['max_price']) && $court->price > $filters['max_price']) {
+            if (isset($filters['max_price']) && $price > $filters['max_price']) {
                 return false;
             }
             if (! empty($filters['date'])) {
@@ -51,6 +60,34 @@ class CourtController extends Controller
         });
 
         return response()->json($courts->values());
+    }
+
+    public function rates(Request $request, Court $court)
+    {
+        $data = $request->validate([
+            'price' => 'required|integer|min:1000|max:10000000',
+            'rate_bands' => 'present|array|list|max:24',
+            'rate_bands.*' => 'array:from,to,weekday,weekend',
+            'rate_bands.*.from' => 'required|date_format:H:i',
+            'rate_bands.*.to' => 'required|date_format:H:i',
+            'rate_bands.*.weekday' => 'required|integer|min:1000|max:10000000',
+            'rate_bands.*.weekend' => 'required|integer|min:1000|max:10000000',
+        ]);
+
+        $bands = collect($data['rate_bands'])->sortBy('from')->values();
+        $previous = substr($court->opening_time ?: '06:00', 0, 5);
+        $close = substr($court->closing_time ?: '22:00', 0, 5);
+        foreach ($bands as $band) {
+            abort_if(
+                $band['from'] < $previous || $band['to'] <= $band['from'] || $band['to'] > $close,
+                422,
+                'Khung giá phải nằm trong giờ hoạt động, có giờ kết thúc sau giờ bắt đầu và không chồng lấn.'
+            );
+            $previous = $band['to'];
+        }
+        $court->update(['price' => $data['price'], 'rate_bands' => $bands->all()]);
+
+        return response()->json(['court' => $court->fresh()]);
     }
 
     public function show(Court $court)
@@ -251,6 +288,10 @@ class CourtController extends Controller
             ],
         ]);
 
+        return \Illuminate\Support\Facades\DB::transaction(function () use ($court, $data) {
+        $court = Court::whereKey($court->id)->lockForUpdate()->firstOrFail();
+        abort_if(RepairTicket::where('court_id', $court->id)->where('blocks_court', true)
+            ->where('status', 'in_progress')->exists(), 409, 'Cần hoàn tất sửa chữa đang khóa sân trước.');
         $affectedBookings = Booking::where('court_id', $court->id)
             ->whereBetween('booking_date', [
                 $data['start_date'],
@@ -283,6 +324,7 @@ class CourtController extends Controller
             'message' => 'Đã chuyển sân sang bảo trì.',
             'court' => $court->fresh(),
         ]);
+        });
     }
 
     public function updateLocation(

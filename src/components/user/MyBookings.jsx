@@ -147,6 +147,7 @@ export function MyBookings({ bookings, setPage, showNotice }) {
                     </p>
                   )}
                   {['pending', 'confirmed'].includes(item.status) &&
+                    new Date(`${String(item.booking_date).slice(0, 10)}T${item.start_time}+07:00`) > new Date() &&
                     !['paid', 'pending'].includes(item.payment_status) && (
                       <button
                         type="button"

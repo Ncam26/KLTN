@@ -1,0 +1,47 @@
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: clamp(26px, 3vw, 42px);
+  background: linear-gradient(135deg, #fff, #f3fcf8);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: var(--card-shadow);
+}
+
+.profile-avatar {
+  width: 74px;
+  height: 74px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--green);
+  background: linear-gradient(135deg, #d9f9ec, #a6ead4);
+  box-shadow: 0 12px 28px rgba(8, 117, 95, 0.16);
+}
+
+.profile h2 {
+  margin: 0 0 6px;
+  font-size: 18px;
+}
+
+.profile p {
+  margin: 0;
+  color: #718078;
+  font-size: 13px;
+}
+
+.profile button {
+  margin-left: auto;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: #10251dd1;
+  backdrop-filter: blur(6px);
+}

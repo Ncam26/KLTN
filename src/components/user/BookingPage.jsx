@@ -1,3 +1,5 @@
+import { HistorySuggestions } from './HistorySuggestions';
+import { WeeklySchedule, weeklySlots, RateSummary } from './WeeklySchedule';
 import { CourtImage } from '../CourtImage';
 import './BookingPreview.css';
 import {
@@ -70,6 +72,7 @@ function getBookableStartTimes(slotList, duration) {
 }
 
 export function BookingPage({
+  customerId,
   courts,
   court,
   setCourt,
@@ -104,8 +107,15 @@ export function BookingPage({
   const [bookingType, setBookingType] = useState('single');
   const [preview, setPreview] = useState(null);
   const [previewing, setPreviewing] = useState(false);
-  const [weekdays, setWeekdays] = useState([0, 1, 2, 3, 4, 5, 6]);
+  const [weekdays, setWeekdays] = useState([]);
+  const [settings, setSettings] = useState({});
+  const monthly = bookingType === 'monthly';
+  const schedule = weeklySlots(weekdays, settings, slots, selectedStart, duration);
+  const invalidPlan = !schedule.length || schedule.some(row => !row.end_time);
+  useEffect(() => setSettings({}), [court?.id]);
+  const previewVersion = useRef(0);
   useEffect(() => {
+    previewVersion.current += 1;
     setPreview(null);
   }, [
     court?.id,
@@ -114,6 +124,7 @@ export function BookingPage({
     duration,
     bookingType,
     weekdays,
+    settings,
     paymentMethod,
   ]);
 
@@ -284,7 +295,7 @@ export function BookingPage({
     setDuration(value);
   }
 
-  function pickSuggestedTime(startTime) {
+  function pickSuggestedTime(startTime, source = 'thời tiết') {
     const index = slots.findIndex((slot) => slot.start_time === startTime);
 
     if (index < 0 || !canChooseSlot(index)) {
@@ -293,7 +304,7 @@ export function BookingPage({
     }
 
     setSelectedStart(startTime);
-    showNotice(`Đã chọn giờ ${startTime} theo gợi ý thời tiết.`);
+    showNotice(`Đã chọn giờ ${startTime} theo gợi ý ${source}.`);
   }
 
   function canChooseSlot(index) {
@@ -346,11 +357,7 @@ export function BookingPage({
     }
 
     if (
-      loadingSlots ||
-      !selectedStart ||
-      !selectedEnd ||
-      selectedIndex < 0 ||
-      !canChooseSlot(selectedIndex)
+      loadingSlots || (monthly ? invalidPlan || !preview : !selectedStart || !selectedEnd || selectedIndex < 0 || !canChooseSlot(selectedIndex))
     ) {
       showNotice('Vui lòng chọn khung giờ còn trống.');
       return;
@@ -360,21 +367,16 @@ export function BookingPage({
 
     try {
       const data = await createBooking({
-        court_id: court.id,
-        booking_date: selectedDate,
-        start_time: selectedStart,
-        end_time: selectedEnd,
-        payment_method: paymentMethod,
-        booking_type: bookingType,
-        ...(bookingType === 'monthly' ? { weekdays } : {}),
+        ...payload,
+        quoted_total: totalPrice,
       });
 
       onBookingCreated({
         id: data.booking.id,
         court: court.name,
-        day: displayDate(selectedDate),
-        time: `${selectedStart} – ${selectedEnd}`,
-        price: data.booking.total_price,
+        day: monthly ? data.session_count + " buổi" : displayDate(selectedDate),
+        time: monthly ? 'Lịch linh hoạt' : `${selectedStart} – ${selectedEnd}`,
+        price: data.total_price,
         status: 'Chờ admin duyệt — chưa giữ sân',
       });
 
@@ -384,6 +386,7 @@ export function BookingPage({
         setBankInfo(data.bank_transfer);
       }
 
+      setPreview(null);
       setSelectedStart('');
       await loadAvailableTimes();
     } catch (error) {
@@ -443,7 +446,18 @@ export function BookingPage({
     );
   }
 
-  const totalPrice = court.price * duration;
+  const payload = {
+    court_id: court.id,
+    booking_date: selectedDate,
+    start_time: monthly ? schedule[0]?.start_time : selectedStart,
+    end_time: monthly ? schedule[0]?.end_time : selectedEnd,
+    booking_type: bookingType,
+    payment_method: paymentMethod,
+    ...(monthly ? { weekdays, weekly_slots: schedule } : {}),
+  };
+  const totalPrice = preview?.total_price ?? (monthly || !selectedEnd ? null :
+    slots.slice(selectedIndex, selectedIndex + duration)
+      .reduce((sum, slot) => sum + Number(slot.price ?? court.price), 0));
 
   return (
     <main className="page">
@@ -669,6 +683,18 @@ export function BookingPage({
             </div>
           </section>
 
+          <RateSummary court={court} />
+          {isUser && customerId && !monthly && !closed && (
+            <HistorySuggestions
+              key={customerId}
+              courtId={court.id}
+              date={selectedDate}
+              duration={duration}
+              slots={slots}
+              selected={selectedStart}
+              onSelect={time => pickSuggestedTime(time, 'từ lịch sử đặt sân')}
+            />
+          )}
           <h3>Khung giờ ngày {displayDate(selectedDate)}</h3>
 
           {loadingSlots ? (
@@ -707,6 +733,9 @@ export function BookingPage({
                       {' – '}
                       {slot.end_time}
 
+                      {slot.available && court.rate_bands?.length > 0 && (
+                        <small>{Number(slot.price).toLocaleString('vi-VN')}đ</small>
+                      )}
                       {!slot.available && <small>{slot.reason}</small>}
                     </span>
                   </button>
@@ -747,43 +776,8 @@ export function BookingPage({
               </button>
             </div>
             {bookingType === 'monthly' && (
-              <div className="monthly-booking-options">
-                <p>
-                  Cùng sân và khung giờ đã chọn, trong một tháng tính từ ngày bắt đầu.
-                  Chọn tất cả các ngày để chơi liên tục.
-                </p>
-                <div className="payment-method-options">
-                  {[
-                    'Chủ nhật',
-                    'Thứ 2',
-                    'Thứ 3',
-                    'Thứ 4',
-                    'Thứ 5',
-                    'Thứ 6',
-                    'Thứ 7',
-                  ].map((label, day) => (
-                    <label key={day}>
-                      <input
-                        type="checkbox"
-                        checked={weekdays.includes(day)}
-                        onChange={() =>
-                          setWeekdays((current) =>
-                            current.includes(day)
-                              ? current.filter((value) => value !== day)
-                              : [...current, day],
-                          )
-                        }
-                      />{' '}
-                      {label}
-                    </label>
-                  ))}
-                </div>
-                <p>
-                  Giá hiển thị bên dưới là mỗi buổi. Hệ thống kiểm tra tất cả buổi; nếu
-                  có xung đột sẽ không tạo một phần lịch tháng. Admin duyệt cả lịch
-                  tháng trước khi giữ sân.
-                </p>
-              </div>
+              <WeeklySchedule days={weekdays} setDays={setWeekdays} settings={settings}
+                setSettings={setSettings} slots={slots} schedule={schedule} duration={duration} />
             )}
             <button
               type="button"
@@ -791,28 +785,19 @@ export function BookingPage({
               disabled={
                 previewing ||
                 booking ||
-                !selectedStart ||
-                (bookingType === 'monthly' && !weekdays.length)
+                loadingSlots || (monthly ? invalidPlan : !selectedStart || !selectedEnd)
               }
               onClick={async () => {
                 if (!isUser) {
                   openAuth();
                   return;
                 }
+                const version = previewVersion.current;
                 setPreviewing(true);
                 setPreview(null);
                 try {
-                  setPreview(
-                    await previewBooking({
-                      court_id: court.id,
-                      booking_date: selectedDate,
-                      start_time: selectedStart,
-                      end_time: selectedEnd,
-                      payment_method: paymentMethod,
-                      booking_type: bookingType,
-                      ...(bookingType === 'monthly' ? { weekdays } : {}),
-                    }),
-                  );
+                  const result = await previewBooking(payload);
+                  if (version === previewVersion.current) setPreview(result);
                 } catch (error) {
                   showNotice(error.message);
                 } finally {
@@ -886,29 +871,25 @@ export function BookingPage({
               <span>Thời gian đã chọn</span>
 
               <b>
-                {selectedStart && selectedEnd
+                {monthly ? (preview ? preview.session_count + ' buổi trong tháng' : 'Xem lịch để tính tổng tiền') : selectedStart && selectedEnd
                   ? `${displayDate(selectedDate)} · ${selectedStart} – ${selectedEnd}`
                   : 'Chưa chọn khung giờ'}
               </b>
             </div>
 
-            <strong>{totalPrice.toLocaleString('vi-VN')}đ</strong>
+            <strong>{totalPrice == null ? '—' : Number(totalPrice).toLocaleString('vi-VN') + 'đ'}</strong>
 
             <button
               type="button"
               disabled={
-                closed ||
-                !selectedStart ||
-                (bookingType === 'monthly' && weekdays.length === 0) ||
-                (bookingType === 'monthly' && !preview) ||
-                previewing ||
+                (monthly ? invalidPlan || !preview : closed || !selectedStart || !selectedEnd) || loadingSlots || previewing ||
                 booking
               }
               onClick={confirmBooking}
             >
               {booking
                 ? 'Đang tạo phiếu...'
-                : closed
+                : closed && !monthly
                   ? 'Sân đang bảo trì'
                   : 'Gửi yêu cầu chờ duyệt'}
 

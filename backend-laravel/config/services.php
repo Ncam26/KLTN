@@ -64,7 +64,7 @@ return [
         // API key stays on Laravel/Railway. Never expose it as a VITE_* variable.
         'enabled' => env('AI_CHAT_ENABLED', true),
         'api_key' => env('GEMINI_API_KEY'),
-        'model' => env('GEMINI_MODEL', 'gemini-2.5-flash-lite'),
+        'model' => env('GEMINI_MODEL', 'gemini-3.1-flash-lite'),
         'endpoint' => env(
             'GEMINI_API_ENDPOINT',
             'https://generativelanguage.googleapis.com/v1beta'
